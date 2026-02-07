@@ -1,0 +1,228 @@
+@use "@/shared/styles/mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topBar {
+  background: var(--color-topbar-bg);
+  color: var(--color-white);
+  font-size: 0.85rem;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.topBarContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @include mobile {
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.5rem 1rem;
+  }
+}
+
+.contactsDesktop {
+  @include mobile {
+    display: none;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  color: var(--color-accent);
+}
+
+.loginLink {
+  color: var(--color-white);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: opacity 0.2s;
+}
+
+.loginLink:hover {
+  opacity: 0.9;
+}
+
+.loginLink:active {
+  opacity: 0.8;
+}
+
+.authDesktop {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.authMobile {
+  display: none;
+
+  @include mobile {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+}
+
+.logoBar {
+  background: var(--color-header-bg);
+  color: var(--color-white);
+}
+
+.logoBarContent {
+  container-type: inline-size;
+  container-name: logo-bar;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @include mobile {
+    padding: 0.75rem 1rem;
+  }
+}
+
+.logo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-white);
+  text-decoration: none;
+  transition: opacity 0.2s;
+
+  @include mobile {
+    font-size: 1.4rem;
+  }
+}
+
+.logo:hover {
+  opacity: 0.9;
+}
+
+.logoDot {
+  color: var(--color-accent);
+}
+
+.logo:active {
+  opacity: 0.8;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 600px;
+  height: 70px;
+  background: rgb(var(--rgb-white) / 20%);
+  font-size: 0.9rem;
+  border-radius: 4px;
+  box-sizing: border-box;
+
+  @container logo-bar (max-width: 850px) {
+    width: 300px;
+    height: 70px;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.bannerCompact {
+  display: none;
+}
+
+.bannerFull {
+  display: inline;
+}
+
+@container logo-bar (max-width: 850px) {
+  .bannerCompact {
+    display: inline;
+  }
+
+  .bannerFull {
+    display: none;
+  }
+}
+
+.divider {
+  height: 4px;
+  background: var(--color-divider);
+}
+
+.navBar {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px rgb(var(--rgb-black) / 6%);
+}
+
+.navContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+
+  @include mobile {
+    padding: 0.5rem 1rem;
+    gap: 1rem;
+  }
+}
+
+.navLink {
+  color: var(--foreground);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.navLink:hover {
+  color: var(--color-header-bg);
+}
+
+.navLink:active {
+  opacity: 0.8;
+}
+
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  color: var(--color-white);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.logoutBtn:hover {
+  opacity: 0.9;
+}
+
+.logoutBtn:active {
+  opacity: 0.8;
+}
+
+.logoutBtn .icon {
+  color: var(--color-accent);
+}

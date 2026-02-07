@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Test Task
 
-## Getting Started
+Web app with JWT auth and product list using [DummyJSON API](https://dummyjson.com).
 
-First, run the development server:
+---
+
+## Run
+
+### Local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+→ http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+### Docker
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+docker build -t test-task .
+docker run -p 3000:3000 test-task
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Demo credentials
 
-## Deploy on Vercel
+- **Login:** `emilys`
+- **Password:** `emilyspass`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Q&A
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 1. HTTP-only cookies — why not used?
+
+DummyJSON responds with `Access-Control-Allow-Origin: *`. With that header, browsers block sending credentials (cookies). To use cookies, the server would need `Access-Control-Allow-Origin: <origin>` and `Access-Control-Allow-Credentials: true`, which DummyJSON does not support. JWT is therefore sent in the `Authorization` header instead.
+
+### 2. Self-evaluation (7/10)
+
+Core functionality is in place, but UX/UI can be improved: clearer error states, better loading feedback (skeletons, progress), accessibility (ARIA, keyboard nav), validation feedback in forms, empty states, and more consistent responsive behavior.
+
+### 3. If this were a production project with more time
+
+**Code:**  
+Dependency inversion and abstractions (e.g. auth/api clients) for easier testing; unit and E2E tests; error boundaries and structured error handling; centralized logging; API layer with retries and better error mapping.
+
+**Features:**  
+i18n, theme switching, PWA basics (offline, install), analytics, optional PWA push notifications.
+
+### 4. AI usage
+
+Used for code structure, refactoring, boilerplate, and documentation.
+
+---
+
+## Вопросы и ответы (RU)
+
+### 1. Какие сложности, если они были, возникли при выполнении тестового задания?
+
+DummyJSON возвращает `Access-Control-Allow-Origin: *`. При таком заголовке браузеры запрещают отправку credentials (cookies). Для cookies сервер должен вернуть `Access-Control-Allow-Origin: <origin>` и `Access-Control-Allow-Credentials: true`, чего DummyJSON не поддерживает. Поэтому JWT передаётся в заголовке `Authorization`.
+
+### 2. Как вы оцениваете полноту и качество своей реализации?
+
+Базовая функциональность реализована, но UX/UI можно улучшить: более явные состояния ошибок, качественная загрузка (скелетоны, прогресс), доступность (ARIA, клавиатурная навигация), валидация форм, empty states, более ровное адаптивное поведение.
+
+### 3. Если бы это был production-проект и у вас было больше времени, какие изменения или доработки вы бы внесли?
+
+**Код:**  
+Инверсия зависимостей и абстракции (auth/api клиенты) для тестирования; unit- и E2E-тесты; error boundaries и структурированная обработка ошибок; централизованное логирование; слой API с retry и улучшенным маппингом ошибок.
+
+**Фичи:**  
+i18n, переключение тем, PWA (офлайн, установка), аналитика, push-уведомления.
+
+### 4. Уточните пожалуйста, использовали ли вы ИИ при выполнении и если использовали, то для чего конкретно. Это важно для корректной оценки.
+
+Использовался для структурирования кода, рефакторинга, шаблонов и документации.

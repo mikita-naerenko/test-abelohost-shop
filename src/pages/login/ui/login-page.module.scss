@@ -1,0 +1,19 @@
+@use "@/shared/styles/mixins" as *;
+
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 560px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 1rem;
+
+  @include mobile {
+    width: 100%;
+    min-height: 100%;
+    padding: 0;
+    max-width: 100%;
+  }
+}

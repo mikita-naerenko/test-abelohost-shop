@@ -1,0 +1,30 @@
+@use "@/shared/styles/mixins" as *;
+
+.contactsMobile {
+  display: none;
+
+  @include mobile {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+}
+
+.footer {
+  margin-top: auto;
+  padding: 1.5rem;
+  background: var(--color-header-bg);
+  color: var(--color-white);
+  font-size: 0.875rem;
+
+  @include mobile {
+    padding: 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
